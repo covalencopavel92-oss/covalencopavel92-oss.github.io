@@ -380,6 +380,19 @@ const navLinks = [
             }
             searchInput.addEventListener('focus', populateSearchIndex, { once: true });
 
+            // Add Escape key listener to clear search
+            searchInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    e.preventDefault();
+                    searchInput.value = '';
+                    clearTimeout(debounceTimer);
+                    searchResults.style.display = 'none';
+                    if (searchSpinner) searchSpinner.style.display = 'none';
+                    if (searchIcon) searchIcon.style.display = 'block';
+                    searchInput.blur();
+                }
+            });
+
             searchInput.addEventListener('input', (e) => {
                 // Also trigger population here just in case they typed without focusing/hovering somehow
                 populateSearchIndex();
