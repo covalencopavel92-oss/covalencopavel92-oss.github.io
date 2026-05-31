@@ -54,3 +54,6 @@
 ## 2026-05-18 - [Optimize IntersectionObserver instantiation in View Transitions]
 **Learning:** In Astro projects using View Transitions, creating a new IntersectionObserver inside an astro:page-load event listener creates a new observer on every navigation. These observers are not garbage collected between navigations, leading to memory leaks and redundant CPU usage as multiple observers evaluate the same intersection states.
 **Action:** Always instantiate IntersectionObserver instances globally (e.g., at module scope) outside of the astro:page-load listener, and reuse the single instance to observe new elements across navigations.
+## 2024-05-31 - Optimize calculateMaxCategory
+**Learning:** In simple object iteration loops like calculating a maximum value from a dictionary (e.g., `calculateMaxCategory`), using `Object.entries()` creates unnecessary `O(N)` array allocation overhead. While often negligible for small objects, replacing it with a `for...in` loop is a safe and measurable micro-optimization in Node.js/V8 environments for plain record objects.
+**Action:** When iterating over simple configuration or score objects, prefer `for...in` over `Object.entries()` to avoid redundant memory allocations, provided the object does not have unexpected enumerable properties on its prototype chain.
