@@ -54,3 +54,6 @@
 ## 2026-05-18 - [Optimize IntersectionObserver instantiation in View Transitions]
 **Learning:** In Astro projects using View Transitions, creating a new IntersectionObserver inside an astro:page-load event listener creates a new observer on every navigation. These observers are not garbage collected between navigations, leading to memory leaks and redundant CPU usage as multiple observers evaluate the same intersection states.
 **Action:** Always instantiate IntersectionObserver instances globally (e.g., at module scope) outside of the astro:page-load listener, and reuse the single instance to observe new elements across navigations.
+## 2026-06-03 - [Optimize Dictionary Iteration]
+**Learning:** Iterating over plain JavaScript dictionary objects (like `Record<string, number>`) using `Object.entries()` forces the runtime to allocate an intermediate array of key-value pairs. In fast-path functions or loops executing frequently during interactions, this introduces unnecessary O(N) memory allocation overhead and subsequent Garbage Collection (GC) pressure.
+**Action:** When iterating over simple dictionary objects where inherited properties are not a concern, prefer a `for...in` loop directly to achieve O(1) space complexity and reduce GC pressure.
