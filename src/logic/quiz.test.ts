@@ -9,7 +9,7 @@ describe("calculateMaxCategory", () => {
 	});
 
 	it("should handle ties by returning the first category with the max score encountered in iteration order", () => {
-		// Object.entries order is generally insertion order for string keys
+		// Object.keys order is generally insertion order for string keys
 		const scores = { web: 2, seo: 2, consult: 0 };
 		assert.equal(calculateMaxCategory(scores), "web");
 	});
