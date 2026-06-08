@@ -61,7 +61,12 @@ export type QuizScores = Record<string, number>;
 export function calculateMaxCategory(scores: QuizScores): string {
 	let maxCategory = "seo";
 	let maxScore = -1;
-	for (const [key, value] of Object.entries(scores)) {
+	// Performance optimization: Using Object.keys() avoids the unnecessary 2D array
+	// allocation overhead that comes with Object.entries(), reducing GC pressure.
+	const keys = Object.keys(scores);
+	for (let i = 0; i < keys.length; i++) {
+		const key = keys[i];
+		const value = scores[key];
 		if (value > maxScore) {
 			maxScore = value;
 			maxCategory = key;

@@ -54,3 +54,6 @@
 ## 2026-05-18 - [Optimize IntersectionObserver instantiation in View Transitions]
 **Learning:** In Astro projects using View Transitions, creating a new IntersectionObserver inside an astro:page-load event listener creates a new observer on every navigation. These observers are not garbage collected between navigations, leading to memory leaks and redundant CPU usage as multiple observers evaluate the same intersection states.
 **Action:** Always instantiate IntersectionObserver instances globally (e.g., at module scope) outside of the astro:page-load listener, and reuse the single instance to observe new elements across navigations.
+## 2024-05-24 - [Avoid Redundant Array Allocation in Dictionary Iteration]
+**Learning:** Iterating over simple dictionary objects (like `Record<string, number>`) using `Object.entries()` allocates a 2D array of tuples, which increases memory usage and garbage collection pressure, especially in frequently called functions.
+**Action:** Always prefer using `Object.keys()` combined with a traditional `for` loop over `Object.entries()` when performance and memory allocation are critical concerns, as it only allocates an array of strings.
