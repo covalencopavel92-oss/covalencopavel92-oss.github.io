@@ -380,6 +380,23 @@ const navLinks = [
             }
             searchInput.addEventListener('focus', populateSearchIndex, { once: true });
 
+            searchInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    searchInput.value = '';
+                    clearTimeout(debounceTimer);
+
+                    const sIcon = document.getElementById('searchIcon');
+                    const sSpinner = document.getElementById('searchSpinner');
+                    const sResults = document.getElementById('searchResults');
+
+                    if (sIcon) sIcon.style.display = 'block';
+                    if (sSpinner) sSpinner.style.display = 'none';
+                    if (sResults) sResults.style.display = 'none';
+
+                    searchInput.blur();
+                }
+            });
+
             searchInput.addEventListener('input', (e) => {
                 // Also trigger population here just in case they typed without focusing/hovering somehow
                 populateSearchIndex();
