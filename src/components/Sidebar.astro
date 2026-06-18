@@ -449,6 +449,17 @@ const navLinks = [
                     searchResults.style.display = 'none';
                 }
             });
+
+            searchInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    searchInput.value = '';
+                    searchResults.style.display = 'none';
+                    searchResults.textContent = '';
+                    clearTimeout(debounceTimer);
+                    if (searchIcon) searchIcon.style.display = 'block';
+                    if (searchSpinner) searchSpinner.style.display = 'none';
+                }
+            });
         }
 
         // --- Theme Logic ---
