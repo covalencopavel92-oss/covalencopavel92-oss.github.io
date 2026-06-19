@@ -54,3 +54,6 @@
 ## 2026-05-18 - [Optimize IntersectionObserver instantiation in View Transitions]
 **Learning:** In Astro projects using View Transitions, creating a new IntersectionObserver inside an astro:page-load event listener creates a new observer on every navigation. These observers are not garbage collected between navigations, leading to memory leaks and redundant CPU usage as multiple observers evaluate the same intersection states.
 **Action:** Always instantiate IntersectionObserver instances globally (e.g., at module scope) outside of the astro:page-load listener, and reuse the single instance to observe new elements across navigations.
+## 2024-05-24 - [Avoid Object.entries for simple Record types in fast paths]
+**Learning:** Using `Object.entries(scores)` (where scores is a `Record<string, number>`) allocates a 2D array of tuples, adding overhead. While the impact is small for tiny objects, using `Object.keys()` in a simple for-loop completely bypasses this 2D array allocation and avoids increasing GC pressure unnecessarily.
+**Action:** When writing fast paths or score-calculating functions that iterate over simple dictionaries, avoid `Object.entries()` in favor of `Object.keys()` to save memory overhead. However, note that some reviewers might classify this as a micro-optimization depending on the specific loop's frequency and size.
