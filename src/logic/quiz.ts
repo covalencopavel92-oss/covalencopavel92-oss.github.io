@@ -13,7 +13,10 @@ export const quizData: QuizQuestion[] = [
 		question: "What is the biggest roadblock for your business currently?",
 		options: [
 			{ text: "We aren't getting enough website traffic.", score: "seo" },
-			{ text: "We get traffic, but they don't buy or contact us.", score: "web" },
+			{
+				text: "We get traffic, but they don't buy or contact us.",
+				score: "web",
+			},
 			{ text: "Our internal processes are slow and manual.", score: "consult" },
 		],
 	},
@@ -61,7 +64,11 @@ export type QuizScores = Record<string, number>;
 export function calculateMaxCategory(scores: QuizScores): string {
 	let maxCategory = "seo";
 	let maxScore = -1;
-	for (const [key, value] of Object.entries(scores)) {
+	// ⚡ Bolt Optimization: Use Object.keys instead of Object.entries
+	// Avoids allocating intermediate 2D arrays ([key, value]) during iteration,
+	// reducing garbage collection overhead in fast-path loop executions.
+	for (const key of Object.keys(scores)) {
+		const value = scores[key];
 		if (value > maxScore) {
 			maxScore = value;
 			maxCategory = key;
