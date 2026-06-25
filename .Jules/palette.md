@@ -9,3 +9,7 @@
 ## 2024-05-10 - Async Form Submission Loading States
 **Learning:** Replacing the `innerText` of a submit button (e.g., changing "Send" to "Sending...") during an async operation breaks internationalization (as the hardcoded string ignores translation keys) and can cause layout jitter if the new text has a different width.
 **Action:** Provide immediate visual feedback for async form submissions by adding an inline loading indicator (like an SVG spinner) directly into the submit button alongside the text. Disable the button while the request processes, but do not replace the button's text content. Ensure form event listeners in Astro are wrapped inside `document.addEventListener('astro:page-load', () => { ... })` to persist across View Transitions.
+
+## 2024-06-25 - Search Escape Key Support
+**Learning:** Adding 'Escape' key support to custom search inputs significantly improves keyboard accessibility. Users expect to be able to quickly clear the input and hide search results or loading spinners using this standard shortcut. Failing to cancel pending debounce timers when the input is cleared can lead to race conditions where results suddenly appear after the user has already dismissed the search.
+**Action:** Always add a `keydown` event listener for the 'Escape' key on custom search components. Ensure the handler clears the input value, resets related UI states (e.g., hiding results, restoring icons), and cancels any pending debounce timers.
