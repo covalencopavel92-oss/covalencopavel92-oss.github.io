@@ -61,7 +61,8 @@ export type QuizScores = Record<string, number>;
 export function calculateMaxCategory(scores: QuizScores): string {
 	let maxCategory = "seo";
 	let maxScore = -1;
-	for (const [key, value] of Object.entries(scores)) {
+	for (const key of Object.keys(scores)) {
+		const value = scores[key];
 		if (value > maxScore) {
 			maxScore = value;
 			maxCategory = key;
