@@ -345,6 +345,9 @@ const navLinks = [
                 try {
                     const response = await fetch(item.url);
                     if (response.ok) {
+                        // ⚡ Bolt Optimization: explicitly yield to the main thread before parsing heavy HTML strings sequentially in the client
+                        // to prevent Total Blocking Time (TBT) and improve Interaction to Next Paint (INP)
+                        await new Promise(resolve => typeof window !== 'undefined' && 'requestIdleCallback' in window ? requestIdleCallback((d) => resolve(d), { timeout: 2000 }) : setTimeout(resolve, 0));
                         const html = await response.text();
                         const doc = parser.parseFromString(html, 'text/html');
 

@@ -54,3 +54,6 @@
 ## 2026-05-18 - [Optimize IntersectionObserver instantiation in View Transitions]
 **Learning:** In Astro projects using View Transitions, creating a new IntersectionObserver inside an astro:page-load event listener creates a new observer on every navigation. These observers are not garbage collected between navigations, leading to memory leaks and redundant CPU usage as multiple observers evaluate the same intersection states.
 **Action:** Always instantiate IntersectionObserver instances globally (e.g., at module scope) outside of the astro:page-load listener, and reuse the single instance to observe new elements across navigations.
+## 2024-05-24 - [Optimize Sequential Parsing of Large HTML Strings]
+**Learning:** Sequential parsing of heavy HTML strings using `DOMParser` in a client-side map/loop (e.g., during background index building) blocks the main thread, resulting in poor Total Blocking Time (TBT) and Interaction to Next Paint (INP) metrics, causing the UI to become unresponsive.
+**Action:** When parsing large HTML strings in a background process, explicitly yield to the main thread before parsing. Use `await new Promise(resolve => typeof window !== 'undefined' && 'requestIdleCallback' in window ? requestIdleCallback((d) => resolve(d), { timeout: 2000 }) : setTimeout(resolve, 0));` to prevent main thread starvation.
