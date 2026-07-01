@@ -13,7 +13,10 @@ export const quizData: QuizQuestion[] = [
 		question: "What is the biggest roadblock for your business currently?",
 		options: [
 			{ text: "We aren't getting enough website traffic.", score: "seo" },
-			{ text: "We get traffic, but they don't buy or contact us.", score: "web" },
+			{
+				text: "We get traffic, but they don't buy or contact us.",
+				score: "web",
+			},
 			{ text: "Our internal processes are slow and manual.", score: "consult" },
 		],
 	},
