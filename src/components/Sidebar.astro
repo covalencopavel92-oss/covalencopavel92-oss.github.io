@@ -346,6 +346,12 @@ const navLinks = [
                     const response = await fetch(item.url);
                     if (response.ok) {
                         const html = await response.text();
+
+                        // ⚡ Bolt Optimization: Yield to the main thread before synchronous DOM parsing.
+                        // This prevents Total Blocking Time (TBT) spikes and improves Interaction to Next Paint (INP)
+                        // when parsing large HTML strings during background indexing.
+                        await new Promise(resolve => typeof window !== 'undefined' && 'requestIdleCallback' in window ? requestIdleCallback((d) => resolve(d), { timeout: 2000 }) : setTimeout(resolve, 0));
+
                         const doc = parser.parseFromString(html, 'text/html');
 
                         // Extract text from main-content only, to avoid indexing the sidebar itself
