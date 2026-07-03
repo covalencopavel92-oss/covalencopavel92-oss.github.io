@@ -54,3 +54,6 @@
 ## 2026-05-18 - [Optimize IntersectionObserver instantiation in View Transitions]
 **Learning:** In Astro projects using View Transitions, creating a new IntersectionObserver inside an astro:page-load event listener creates a new observer on every navigation. These observers are not garbage collected between navigations, leading to memory leaks and redundant CPU usage as multiple observers evaluate the same intersection states.
 **Action:** Always instantiate IntersectionObserver instances globally (e.g., at module scope) outside of the astro:page-load listener, and reuse the single instance to observe new elements across navigations.
+## 2024-07-03 - [Prevent DOMParser Blocking Main Thread]
+**Learning:** Parsing large HTML strings synchronously with `DOMParser` inside a client-side map/loop (like when building a search index) blocks the main thread, resulting in Total Blocking Time (TBT) spikes.
+**Action:** Always explicitly yield to the main thread before heavy synchronous operations like `DOMParser.parseFromString()` using `requestIdleCallback` (with a timeout fallback) to ensure smooth interaction and prevent task starvation.
