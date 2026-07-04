@@ -31,3 +31,6 @@
 ## $(date +%Y-%m-%d) - [Toggle Switch Semantics]
 **Learning:** Using a native `<input type="checkbox">` for toggle switches (like dark mode toggles) is a common pattern, but standard checkboxes are announced simply as "checkbox" by screen readers. This can be slightly confusing when the visual element looks like a switch and immediately applies a setting (unlike a form checkbox that requires submission).
 **Action:** Always add `role="switch"` to toggle checkboxes (like the theme switcher) to ensure assistive technologies correctly announce them as switches, aligning the semantic meaning with the visual presentation and functionality.
+## $(date +%Y-%m-%d) - [Escape Key for Custom Search Accessibility]
+**Learning:** Custom search inputs need explicit 'Escape' key handling. Simply building a search with `input` event listeners isn't fully accessible. Users expect 'Escape' to clear the search, hide results, and reset associated UI states (like spinners and icons). When not implemented, users can become trapped in the search context via keyboard.
+**Action:** When implementing custom search components, always add a `keydown` event listener to handle the 'Escape' key. Ensure it clears the input value, resets the related UI states, and cancels any pending debounce timers to prevent race conditions and improve keyboard accessibility.
