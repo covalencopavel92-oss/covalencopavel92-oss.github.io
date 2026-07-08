@@ -54,3 +54,6 @@
 ## 2026-05-18 - [Optimize IntersectionObserver instantiation in View Transitions]
 **Learning:** In Astro projects using View Transitions, creating a new IntersectionObserver inside an astro:page-load event listener creates a new observer on every navigation. These observers are not garbage collected between navigations, leading to memory leaks and redundant CPU usage as multiple observers evaluate the same intersection states.
 **Action:** Always instantiate IntersectionObserver instances globally (e.g., at module scope) outside of the astro:page-load listener, and reuse the single instance to observe new elements across navigations.
+## 2024-07-08 - [Yielding before heavy client-side parsing]
+**Learning:** Parsing large HTML strings sequentially in the client (e.g., using `DOMParser`) blocks the main thread, increasing Total Blocking Time (TBT) and severely degrading Interaction to Next Paint (INP).
+**Action:** Always yield to the main thread before initiating heavy synchronous parsing. Use `await new Promise(resolve => typeof window !== 'undefined' && 'requestIdleCallback' in window ? requestIdleCallback((d) => resolve(d), { timeout: 2000 }) : setTimeout(resolve, 0))` to allow the browser to process pending user interactions or rendering updates before locking the thread.
